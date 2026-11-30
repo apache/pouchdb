@@ -248,7 +248,7 @@ async function startTest() {
       });
     });
 
-    ctx.on('pageerror', err => {
+    ctx.on('weberror', err => {
       if (browserName === 'webkit' && err.toString()
           .match(/^Fetch API cannot load http.* due to access control checks.$/)) {
         // This is an _uncatchable_, error seen in playwright v1.36.1 webkit. If
