@@ -1,17 +1,19 @@
 ---
-layout: 2ColLeft
+layout: 2ColLeft.html
 title: Download
 sidebar: nav.html
 ---
 
+Apache PouchDB™ is an open-source JavaScript database inspired by <a href="http://couchdb.apache.org/">Apache CouchDB</a> that is designed to run well within the browser.
+
 {% include anchor.html class="h3" title="Quick Start" hash="file" %}
 
-{% highlight html %}
+```html
 <script src="https://cdn.jsdelivr.net/npm/pouchdb@{{site.version}}/dist/pouchdb.min.js"></script>
 <script>
   const db = new PouchDB('my_database');
 </script>
-{% endhighlight %}
+```
 
 PouchDB can also be directly downloaded:
 
