@@ -1,6 +1,6 @@
 'use strict';
 
-const adapters = [
+var adapters = [
   ['local', 'http'],
   ['http', 'http'],
   ['http', 'local'],
