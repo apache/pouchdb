@@ -1,6 +1,6 @@
 'use strict';
 
-const adapters = ['local', 'http'];
+var adapters = ['local', 'http'];
 
 adapters.forEach((adapter) => {
   describe(`test.events.js-${adapter}`, () => {

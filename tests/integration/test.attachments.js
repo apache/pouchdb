@@ -1,7 +1,5 @@
 'use strict';
 
-const should = require('chai').should();
-
 var adapters = ['local', 'http'];
 var repl_adapters = [
   ['local', 'http'],
