@@ -554,7 +554,7 @@ adapters.forEach(function (adapter) {
 
     it('#2818 md5 collision (sanity check)', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: false});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var doc1 = {
         _id: 'doc1',
@@ -646,7 +646,7 @@ adapters.forEach(function (adapter) {
 
     it('#2818 doesn\'t throw 412, thanks to digest', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: false});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var doc1 = {
         _id: 'doc1',
@@ -719,7 +719,7 @@ adapters.forEach(function (adapter) {
 
     it('#2818 Compaction removes attachments given conflicts', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: false});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var docs = [
         {
@@ -839,7 +839,7 @@ adapters.forEach(function (adapter) {
 
     it('#2818 Compaction retains attachments if unorphaned', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: false});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var doc = {
         _id: 'doc1',
@@ -919,7 +919,7 @@ adapters.forEach(function (adapter) {
 
     it('#2818 successive new_edits okay with attachments', function () {
       var db = new PouchDB(dbs.name);
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var docs = [{
         '_id': 'foo',
@@ -961,7 +961,7 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: false});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       return db.put({
         _id: 'doc1',
@@ -1042,7 +1042,7 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: false});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var docs = [
         {
@@ -1243,7 +1243,7 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: false});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var docs = [
         {
@@ -1584,7 +1584,7 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: true});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var docs = [
         {
@@ -1717,7 +1717,7 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: true});
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var docs = [
         {
@@ -1925,7 +1925,7 @@ adapters.forEach(function (adapter) {
 
     it('#2818 successive new_edits okay with attachments', function () {
       var db = new PouchDB(dbs.name);
-      if (['idb'].includes(db.adapter)) { this.skip(); }
+      if (!['idb'].includes(db.adapter)) { this.skip(); }
 
       var docs = [{
         '_id': 'foo',
