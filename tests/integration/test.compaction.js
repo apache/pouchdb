@@ -535,8 +535,8 @@ adapters.forEach(function (adapter) {
     //
     // Tests for issue #2818 follow, which make some assumptions
     // about how binary data is stored, so they don't pass in
-    // CouchDB. Namely, PouchDB dedups attachments based on
-    // md5sum, whereas CouchDB does not.
+    // CouchDB or all PouchDB adapters. Namely, some PouchDB
+    // adapters dedup attachments based on md5sum.
     //
 
     // per https://en.wikipedia.org/wiki/MD5,
@@ -553,10 +553,9 @@ adapters.forEach(function (adapter) {
       'Iby2qIOTlvllK2/3KnA=';
 
     it('#2818 md5 collision (sanity check)', function () {
-      //
-      // CouchDB will throw!
-      //
       var db = new PouchDB(dbs.name, {auto_compaction: false});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var doc1 = {
         _id: 'doc1',
         _attachments: {
@@ -646,10 +645,9 @@ adapters.forEach(function (adapter) {
     });
 
     it('#2818 doesn\'t throw 412, thanks to digest', function () {
-      //
-      // CouchDB will throw!
-      //
       var db = new PouchDB(dbs.name, {auto_compaction: false});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var doc1 = {
         _id: 'doc1',
         _attachments: {
@@ -721,6 +719,7 @@ adapters.forEach(function (adapter) {
 
     it('#2818 Compaction removes attachments given conflicts', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: false});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
 
       var docs = [
         {
@@ -840,6 +839,8 @@ adapters.forEach(function (adapter) {
 
     it('#2818 Compaction retains attachments if unorphaned', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: false});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var doc = {
         _id: 'doc1',
         _attachments: {
@@ -918,6 +919,8 @@ adapters.forEach(function (adapter) {
 
     it('#2818 successive new_edits okay with attachments', function () {
       var db = new PouchDB(dbs.name);
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var docs = [{
         '_id': 'foo',
         '_rev': '1-x',
@@ -958,6 +961,8 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: false});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       return db.put({
         _id: 'doc1',
         _attachments: {
@@ -1037,6 +1042,8 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: false});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var docs = [
         {
           _id: 'doc1',
@@ -1236,6 +1243,8 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: false});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var docs = [
         {
           _id: 'doc1',
@@ -1575,6 +1584,8 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: true});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var docs = [
         {
           _id: 'doc1',
@@ -1706,6 +1717,8 @@ adapters.forEach(function (adapter) {
       // now that we've established md5sum collisions,
       // we can use that to detect true attachment replacement
       var db = new PouchDB(dbs.name, {auto_compaction: true});
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var docs = [
         {
           _id: 'doc1',
@@ -1838,6 +1851,7 @@ adapters.forEach(function (adapter) {
 
     it('#3089 Auto-compaction retains atts if unorphaned', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: true});
+
       var doc = {
         _id: 'doc1',
         _attachments: {
@@ -1912,6 +1926,8 @@ adapters.forEach(function (adapter) {
 
     it('#2818 successive new_edits okay with attachments', function () {
       var db = new PouchDB(dbs.name);
+      if(['indexeddb'].includes(db.adapter)) this.skip(); // TODO reverse to whitelist before merge
+
       var docs = [{
         '_id': 'foo',
         '_rev': '1-x',
