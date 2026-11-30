@@ -252,7 +252,7 @@ async function startTest() {
       const err = webError.error();
 
       if (browserName === 'webkit' && err.toString()
-          .match(/^Fetch API cannot load http.* due to access control checks.$/)) {
+          .match(/^Fetch API cannot load .* due to access control checks.$/)) {
         // This is an _uncatchable_, error seen in playwright v1.36.1 webkit. If
         // it is ignored, fetch() will also throw a _catchable_:
         // `TypeError: Load failed`
