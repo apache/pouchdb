@@ -1851,7 +1851,6 @@ adapters.forEach(function (adapter) {
 
     it('#3089 Auto-compaction retains atts if unorphaned', function () {
       var db = new PouchDB(dbs.name, {auto_compaction: true});
-
       var doc = {
         _id: 'doc1',
         _attachments: {
