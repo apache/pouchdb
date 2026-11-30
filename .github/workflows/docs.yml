@@ -2,6 +2,13 @@ name: PouchDB Docs
 
 on:
   push:
+    paths:
+      - '.github/actions/**'
+      - '.github/workflows/docs.yml'
+      - 'package.json'
+      - 'bin/**'
+      - 'docs/**'
+  pull_request:
     branches: [master]
     paths:
       - '.github/actions/**'
@@ -24,6 +31,7 @@ jobs:
           node-version: 24
       - run: BUILD=1 npm run build-site
       - name: Checkout pouchdb-site repo
+        if: github.ref == 'refs/heads/master'
         uses: actions/checkout@v4
         with:
           repository: apache/pouchdb-site
@@ -32,6 +40,7 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.POUCHDB_WEBSITE_BUILD }}
       - name: Commit and push if changed
+        if: github.ref == 'refs/heads/master'
         env:
           POUCHDB_WEBSITE_BUILD: ${{ secrets.POUCHDB_WEBSITE_BUILD }}
         run: |
