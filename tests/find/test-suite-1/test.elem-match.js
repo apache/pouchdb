@@ -80,6 +80,48 @@ describe('test.elem-match.js', () => {
     }).should.deep.equal(['2', '3']);
   });
 
+  it('with $regex operator and objects in array', async () => {
+    const db = context.db;
+    const docs = [
+      {_id: '1', events: [{status: 'Completed'}]},
+      {_id: '2', events: ['Completed']},
+      {_id: '3', events: ['pending']},
+    ];
+
+    await db.bulkDocs(docs);
+    for (const pattern of ['Completed', /completed/i]) {
+      const resp = await db.find({
+        selector: {
+          events: {$elemMatch: {$regex: pattern}},
+        },
+        fields: ['_id']
+      });
+      resp.docs.map((doc) => {
+        return doc._id;
+      }).sort().should.deep.equal(['2']);
+    }
+  });
+
+  it('with $allMatch and $regex operator and objects in array', async () => {
+    const db = context.db;
+    const docs = [
+      {_id: '1', events: [{status: 'Completed'}]},
+      {_id: '2', events: ['Completed', 'Complete']},
+      {_id: '3', events: ['Completed', 'pending']},
+    ];
+
+    await db.bulkDocs(docs);
+    const resp = await db.find({
+      selector: {
+        events: {$allMatch: {$regex: /complete/i}},
+      },
+      fields: ['_id']
+    });
+    resp.docs.map((doc) => {
+      return doc._id;
+    }).sort().should.deep.equal(['2']);
+  });
+
   it('should error for non-object query value', async () => {
     const db = context.db;
     try {
