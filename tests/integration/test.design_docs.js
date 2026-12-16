@@ -183,5 +183,13 @@ adapters.forEach(function (adapter) {
       });
     });
 
+    it('should ignore malformed ddocs', async function () {
+      const db1 = new PouchDB(dbs.name);
+      await db1.put({ _id: '_design/bad', views: { v: null } });
+      await db1.close();
+
+      const db2 = new PouchDB(dbs.name);
+      await db2.info();
+    });
   });
 });
