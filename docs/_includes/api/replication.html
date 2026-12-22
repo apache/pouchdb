@@ -153,6 +153,8 @@ Note that replication is supported for both local and remote databases. So you c
 
 However, if you replicate from remote to remote, then the changes will flow through PouchDB. If you want to trigger a server-initiated replication, please use regular ajax to POST to the CouchDB `_replicate` endpoint, as described [in the CouchDB docs](https://docs.couchdb.org/en/stable/api/server/common.html#api-server-replicate).
 
+<a id="filtered-replication"></a>
+
 #### Filtered replication
 
 As with [changes()](#changes), you can filter from the source database using:
